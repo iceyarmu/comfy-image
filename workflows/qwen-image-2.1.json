@@ -1,0 +1,154 @@
+{
+  "451": {
+    "inputs": {
+      "unet_name": "Qwen-Image-2.1-Uncensored-Omni-Quantized-step90000-BF16.gguf"
+    },
+    "class_type": "UnetLoaderGGUF",
+    "_meta": {
+      "title": "Unet Loader (GGUF, Legacy node)",
+      "cnr_id": "comfyui-gguf"
+    }
+  },
+  "452": {
+    "inputs": {
+      "prompt": "",
+      "negative_prompt": "",
+      "resolution": 1728,
+      "clip": [
+        "453",
+        0
+      ]
+    },
+    "class_type": "TextEncodeQwenImage21",
+    "_meta": {
+      "title": "Text Encode Qwen Image 2.1"
+    }
+  },
+  "453": {
+    "inputs": {
+      "clip_name": "qwen3vl_8b_int8_convrot.safetensors",
+      "type": "qwen_image",
+      "device": "default"
+    },
+    "class_type": "CLIPLoader",
+    "_meta": {
+      "title": "Load CLIP"
+    }
+  },
+  "454": {
+    "inputs": {
+      "vae_name": "qwen_image_2.1_vae_bf16.safetensors"
+    },
+    "class_type": "VAELoader",
+    "_meta": {
+      "title": "Load VAE"
+    }
+  },
+  "456": {
+    "inputs": {
+      "width": 1728,
+      "height": 1728,
+      "batch_size": 1
+    },
+    "class_type": "EmptyLatentImage",
+    "_meta": {
+      "title": "Empty Latent Image"
+    }
+  },
+  "457": {
+    "inputs": {
+      "samples": [
+        "458",
+        0
+      ],
+      "vae": [
+        "454",
+        0
+      ]
+    },
+    "class_type": "VAEDecode",
+    "_meta": {
+      "title": "VAE Decode"
+    }
+  },
+  "458": {
+    "inputs": {
+      "seed": 444706442205800,
+      "steps": 8,
+      "cfg": 1,
+      "sampler_name": "euler",
+      "scheduler": "simple",
+      "denoise": 1,
+      "model": [
+        "turbo_sampling",
+        0
+      ],
+      "positive": [
+        "452",
+        0
+      ],
+      "negative": [
+        "452",
+        1
+      ],
+      "latent_image": [
+        "456",
+        0
+      ]
+    },
+    "class_type": "KSampler",
+    "_meta": {
+      "title": "KSampler"
+    }
+  },
+  "480": {
+    "inputs": {
+      "device": "auto",
+      "dtype": "default",
+      "model": [
+        "turbo_lora",
+        0
+      ]
+    },
+    "class_type": "QwenImage21Cache",
+    "_meta": {
+      "title": "Qwen Image 2.1 Cache"
+    }
+  },
+  "485": {
+    "inputs": {
+      "images": [
+        "457",
+        0
+      ]
+    },
+    "class_type": "PreviewImage",
+    "_meta": {
+      "title": "Preview Image"
+    }
+  },
+  "turbo_lora": {
+    "class_type": "LoraLoaderModelOnly",
+    "inputs": {
+      "model": [
+        "451",
+        0
+      ],
+      "lora_name": "chatrlabs-omni-turbo-8step-fp32.safetensors",
+      "strength_model": 1
+    }
+  },
+  "turbo_sampling": {
+    "class_type": "ModelSamplingFlux",
+    "inputs": {
+      "model": [
+        "480",
+        0
+      ],
+      "max_shift": 0.6935483870967742,
+      "base_shift": 0.5,
+      "width": 1728,
+      "height": 1728
+    }
+  }
+}

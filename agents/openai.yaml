@@ -1,0 +1,4 @@
+interface:
+  display_name: "ComfyUI 图片生成"
+  short_description: "使用 MiniMax H3 Image 或千问生成和编辑 PNG 图片"
+  default_prompt: "使用 $comfy-image 通过 ComfyUI 生成图片并保存为本地 PNG。"
